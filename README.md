@@ -102,10 +102,15 @@ been run against the live service.
 ## Build and host
     npm run build        # type-checks, then writes dist/
 
-`dist/` uses relative paths, so it can be published from any folder. To publish on GitHub Pages, serve the contents of
-`dist/` from the Pages branch or folder (for example with `gh-pages` or a GitHub Action), then load it in CODAP with
+`dist/` uses relative paths, so it can be published from any folder. Pushing to `main` publishes it to GitHub Pages
+automatically (`.github/workflows/pages.yml`; in the repository settings, Pages > Source must be "GitHub Actions").
+The published plugin is at
 
-    https://codap3.concord.org/?di=https://<owner>.github.io/<repo>/
+    https://concord-consortium.github.io/solar-system-plugin/
+
+and loads in CODAP with
+
+    https://codap3.concord.org/?di=https://concord-consortium.github.io/solar-system-plugin/
 
 For a pull request or test, `npm run preview` serves the built `dist/` at `http://localhost:4173`.
 
