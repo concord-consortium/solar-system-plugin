@@ -17,7 +17,7 @@ export function App() {
 
   const [shown, setShown] = useState<codap.Shown[]>([]);
   const [selected, setSelected] = useState<Set<string>>(new Set());
-  const [view, setView] = useState<ViewName>("top");
+  const [view, setView] = useState<ViewName | null>("top");
   const [range, setRange] = useState(6);
   const [fontSize, setFontSize] = useState(14);
   const [info, setInfo] = useState(HELP);
@@ -32,13 +32,13 @@ export function App() {
   const busyRef = useRef(false);
   const timer = useRef<number | undefined>(undefined);
 
-  const viewRef = useRef<ViewName>("top");
+  const viewRef = useRef<ViewName | null>("top");
   const rangeRef = useRef(6);
   const fontRef = useRef(14);
   const saveAll = useCallback(() => {
     const cam = sceneRef.current?.getCamera();
     codap.saveState({
-      created: [...created.current], view: viewRef.current, range: rangeRef.current,
+      created: [...created.current], view: viewRef.current ?? undefined, range: rangeRef.current,
       fontSize: fontRef.current, th: cam?.th, ph: cam?.ph
     });
   }, []);
@@ -76,7 +76,9 @@ export function App() {
       try {
         const st = await codap.connect();
         created.current = new Set(st.created);
+        // A saved camera with no saved view means the user had dragged away from every View button.
         if (st.view) { viewRef.current = st.view; setView(st.view); }
+        else if (st.th !== undefined) { viewRef.current = null; setView(null); }
         if (st.fontSize) { fontRef.current = st.fontSize; setFontSize(st.fontSize); }
         if (st.range) { rangeRef.current = st.range; setRange(st.range); }
         if (st.th !== undefined && st.ph !== undefined && st.range) sceneRef.current?.setCamera(st.th, st.ph, st.range);
@@ -127,6 +129,7 @@ export function App() {
     const sc = new OrbitScene(canvasRef.current!, labelsRef.current!, stageRef.current!, BODIES, {
       onHover: n => handlers.current.hover(n),
       onClick: (n, s) => handlers.current.click(n, s),
+      onDrag: () => { viewRef.current = null; setView(null); },
       onViewChange: () => handlers.current.saved()
     });
     sceneRef.current = sc;

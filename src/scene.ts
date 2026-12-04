@@ -44,6 +44,8 @@ export interface SceneCallbacks {
   onHover(name: string | null): void;
   /** Click on an orbit (name) or on empty space (null). */
   onClick(name: string | null, shift: boolean): void;
+  /** The user started dragging the view, so it no longer matches a View button. */
+  onDrag(): void;
   /** The camera finished moving (drag released or animated view change ended). */
   onViewChange(): void;
 }
@@ -294,7 +296,9 @@ export class OrbitScene {
   };
   private pMove = (e: PointerEvent) => {
     if (this.down) {
-      if (Math.hypot(e.clientX - this.down.x, e.clientY - this.down.y) > 4) this.down.moved = true;
+      if (!this.down.moved && Math.hypot(e.clientX - this.down.x, e.clientY - this.down.y) > 4) {
+        this.down.moved = true; this.cb.onDrag();
+      }
       if (this.down.moved) {
         this.th -= (e.clientX - this.lx) * 0.008;
         this.ph = Math.min(Math.PI - 0.0001, Math.max(0.0001, this.ph - (e.clientY - this.ly) * 0.008));

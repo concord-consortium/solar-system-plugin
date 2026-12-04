@@ -110,7 +110,7 @@ The published plugin is at
 
 and loads in CODAP with
 
-    https://codap3.concord.org/?di=https://concord-consortium.github.io/solar-system-plugin/
+    https://codap3.concord.org/app?di=https://concord-consortium.github.io/solar-system-plugin/
 
 For a pull request or test, `npm run preview` serves the built `dist/` at `http://localhost:4173`.
 
