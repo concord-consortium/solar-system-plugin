@@ -111,9 +111,9 @@ export function App() {
           } catch { /* ignore */ }
         }, 1000);
       } catch (e: any) {
-        setError(e?.message?.includes("timeout") || /handshake|connect/i.test(String(e?.message))
-          ? "This plugin needs to run inside CODAP."
-          : "Could not start: " + (e?.message ?? e));
+        // Outside CODAP the first request to the host times out. Fail silently, as other CODAP plugins do.
+        if (/timed out|timeout|handshake/i.test(String(e?.message ?? e))) return;
+        setError("Could not start: " + (e?.message ?? e));
       }
     })();
     return () => { cancelled = true; };
