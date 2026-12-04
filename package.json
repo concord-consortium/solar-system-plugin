@@ -1,0 +1,27 @@
+{
+  "name": "codap-solar-system-plugin",
+  "version": "1.0.0",
+  "description": "CODAP plugin that shows the orbits of the planets, asteroids, dwarf planets and comets in a dataset it owns.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview --host localhost --port 4173",
+    "data": "node scripts/fetch-bodies.mjs"
+  },
+  "dependencies": {
+    "@concord-consortium/codap-plugin-api": "^0.2.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "three": "^0.160.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.32",
+    "@types/react-dom": "^18.3.7",
+    "@types/three": "^0.160.0",
+    "@vitejs/plugin-react": "^4.7.0",
+    "typescript": "^7.0.2",
+    "vite": "^5.4.21"
+  },
+  "private": true,
+  "license": "MIT"
+}
