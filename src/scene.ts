@@ -19,6 +19,14 @@ const LABELED = new Set(["Planet", "Dwarf Planet", "Comet"]);
 const RAD = Math.PI / 180;
 const SAMPLES = 240; // aphelion is sample SAMPLES/2
 
+/** A filled circle, so that a Points marker draws round instead of square. */
+function roundSprite() {
+  const c = document.createElement("canvas"); c.width = c.height = 64;
+  const g = c.getContext("2d")!;
+  g.beginPath(); g.arc(32, 32, 30, 0, 2 * Math.PI); g.fillStyle = "#fff"; g.fill();
+  return new THREE.CanvasTexture(c);
+}
+
 function orbitPoints(b: Body): THREE.Vector3[] {
   const q = b.perihelion, Q = b.aphelion, a = (q + Q) / 2, e = (Q - q) / (Q + q);
   const I = b.inclination * RAD, O = b.om * RAD, W = b.w * RAD;
@@ -103,7 +111,7 @@ export class OrbitScene {
       new THREE.PointsMaterial({ size: 7, sizeAttenuation: false, vertexColors: true }));
     this.scene.add(this.dots);
     this.sun = new THREE.Points(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3()]),
-      new THREE.PointsMaterial({ color: 0xef9f27, size: 14, sizeAttenuation: false }));
+      new THREE.PointsMaterial({ color: 0xef9f27, size: 14, sizeAttenuation: false, map: roundSprite(), alphaTest: 0.5, transparent: true }));
     this.scene.add(this.sun);
     this.buildRings();
 
